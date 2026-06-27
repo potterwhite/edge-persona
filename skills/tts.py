@@ -98,12 +98,15 @@ class TTS:
                     break
                 try:
                     chunk = json.loads(payload)
-                    delta = chunk.get("choices", [{}])[0].get("delta", {})
+                    choices = chunk.get("choices", [])
+                    if not choices:
+                        continue
+                    delta = choices[0].get("delta", {})
                     audio = delta.get("audio", {})
                     if audio and "data" in audio:
                         pcm_bytes = base64.b64decode(audio["data"])
                         aplay.stdin.write(pcm_bytes)
-                except (json.JSONDecodeError, KeyError):
+                except (json.JSONDecodeError, KeyError, IndexError, OSError):
                     continue
         finally:
             aplay.stdin.close()
