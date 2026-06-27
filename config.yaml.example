@@ -1,0 +1,27 @@
+# Red Queen Configuration
+# MiMo API (OpenAI-compatible)
+
+api:
+  base_url: "https://token-plan-sgp.xiaomimimo.com/v1"
+  api_key: "YOUR_MIMO_API_KEY_HERE"  # 替换成你的 MiMo API Key
+
+models:
+  asr: "mimo-v2.5-asr"
+  vlm: "mimo-v2-omni"
+  llm: "mimo-v2.5-pro"
+  tts: "mimo-v2.5-tts"
+
+# 音频设置
+audio:
+  sample_rate: 16000
+  channels: 1
+  record_seconds: 5  # 每次录音秒数
+
+# 摄像头设置
+camera:
+  device: 0  # /dev/video0
+  width: 640
+  height: 480
+
+# 人格配置
+persona: "red_queen"
